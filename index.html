@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0f12">
+<title>غرفة منى</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23131416'/><circle cx='16' cy='16' r='6' fill='%23d9a441'/><circle cx='16' cy='16' r='1.4' fill='%23131416'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--lamp:#f3cf94;--ink:#0b0f12;--wine:#6f1a24}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);overflow:hidden;overscroll-behavior:none}
+body{font-family:"Aref Ruqaa",serif;color:var(--lamp);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:6px}
+.spot{position:fixed;transform:translate(-50%,-50%)}
+.say{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 6vh);text-align:center;padding:0 24px;text-shadow:0 1px 14px #000,0 0 3px #000;transition:opacity 1s;pointer-events:none;line-height:1.7}
+.say p{font-size:clamp(24px,5.6vw,38px)}
+.say button{pointer-events:auto;font-size:clamp(21px,4.6vw,28px);padding:8px 30px 12px;margin-top:12px;background:var(--wine);color:#fbe6c2;border-radius:40px}
+.off{opacity:0!important;pointer-events:none!important;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+.off *{pointer-events:none!important}
+#deck{position:fixed;inset-inline:0;bottom:0;padding:44px 16px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(transparent,#080a0ce0 45%);transition:opacity .8s}
+#deck h2{font-size:clamp(23px,5vw,32px);font-weight:700;text-align:center;line-height:1.5}
+#deck h2 small{display:block;font-size:.62em;font-weight:400;opacity:.8}
+.row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+.row button{min-height:46px;padding:4px 18px 8px;font-size:20px}
+#play{background:var(--wine);color:#fbe6c2;border-radius:40px;min-width:120px}
+#list{display:flex;gap:6px;max-width:100%;overflow-x:auto;padding:4px}
+#list button{white-space:nowrap;min-height:44px;padding:2px 16px 6px;font-size:18px;border-radius:30px;opacity:.75}
+#list button[aria-current=true]{opacity:1;background:#f3cf9426}
+#yt{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:14px;width:200px;height:200px;border-radius:8px;overflow:hidden;box-shadow:0 8px 30px #000a;transition:opacity .8s}
+#yt iframe{width:100%;height:100%;border:0}
+#back{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;min-height:46px;padding:2px 18px 6px;font-size:20px;background:#0b0f12a0;border-radius:30px}
+#deck{gap:2px}
+#add{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+#add input{font:inherit;font-size:17px;width:158px;min-height:44px;padding:2px 12px;border-radius:8px;border:1px solid #f3cf9455;background:#0b0f12cc;color:var(--lamp);user-select:text;-webkit-user-select:text}
+#add input::placeholder{color:#f3cf94b0}
+#add button{font-size:17px;min-height:44px;padding:2px 12px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="غرفة دافئة ليلًا والمطر على الشباك"></canvas>
+<button class="spot off" id="sTT" aria-label="مشغل الأسطوانات"></button>
+<button class="spot off" id="sLamp" aria-label="المصباح"></button>
+<div class="say" id="intro"><p id="introT">المطر بدأ</p><button id="enter" disabled>لحظة…</button></div>
+<div class="say off" id="hint"><p></p></div>
+<div id="yt" class="off"><div id="ytp"></div></div>
+<div id="deck" class="off"><h2 id="title"></h2><div id="list"></div><div class="row"><button id="prev">السابقة</button><button id="play">تشغيل</button><button id="next">التالية</button></div><button id="back">رجوع للغرفة</button></div>
+<script src="songs.js"></script><script src="meta.js"></script><script src="room.js"></script>
+</body>
+</html>
