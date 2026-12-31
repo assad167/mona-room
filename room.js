@@ -215,5 +215,5 @@ document.addEventListener('visibilitychange',()=>{if(AC&&!playing)document.hidde
 (async()=>{size();try{const[a,b]=await Promise.all([img('city'),img('cityfar'),load(view()[0]),Promise.race([Promise.all(['منى','٢٠٢٧'].map(t=>document.fonts.load('700 100px "Aref Ruqaa"',t))),new Promise(r=>setTimeout(r,5000))]).catch(()=>0)]);
  tCity=tex(a,1);tFar=tex(b,1);tLab=tex(label(),1);lettering();ready=true;last=performance.now();$('enter').disabled=false;$('enter').textContent='ادخلي يا منى';load(view()[1])}catch(e){console.error(e);$('introT').textContent='ما اكتمل التحميل، تأكدي من النت وحدّثي الصفحة';$('enter').remove()}})();
 requestAnimationFrame(frame);
-window.__room={state:()=>({arm,armGo,near,lamp,playing,q,slow,drops:drops.length,write}),show,skip:()=>{write=2.2}};
+window.__room={yt:()=>yt&&yt.getPlayerState?{s:yt.getPlayerState(),t:yt.getCurrentTime(),d:yt.getDuration(),id:yt.getVideoData().video_id}:null,state:()=>({cur,arm,armGo,near,lamp,playing,q,slow,drops:drops.length,write}),show,skip:()=>{write=2.2}};
 })();
